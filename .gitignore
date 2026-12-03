@@ -1,0 +1,43 @@
+# ==========================================
+# TallerMecanico - Git Ignore
+# ==========================================
+
+# Configuración privada y credenciales
+/Config/Config.local.php
+/.env
+/.env.local
+/.env.production
+
+# Dependencias PHP - Composer
+/vendor/
+
+# Documentos y archivos privados
+/storage/compras/*
+/storage/garantias/*
+/storage/respaldos/*
+/storage/logs/*
+/storage/temp/*
+
+# Conservar estructura de directorios
+!/storage/**/.gitkeep
+
+# Respaldos de bases de datos
+/database/backups/
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Configuraciones de editores
+/.vscode/
+/.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dependencias de Node.js, si llegamos a utilizarlas
+/node_modules/

@@ -3,12 +3,13 @@ class Home extends Controller
 {
     public function __construct()
     {
-        parent::__construct();
-        session_start();
+        $this->views = new Views();
     }
     public function index()
     {
-        $data['title'] = 'Pagina Principal';
-        $this->views->getView('home', "index", $data);
+        header('Cache-Control: no-store');
+        if (Seguridad::usuario()) { header('Location: ' . mvcEndpoint('Dashboard/index')); return; }
+        $data = ['title' => 'Iniciar sesión | TallerMecanico'];
+        $this->views->getView('home', 'index', $data);
     }
 }

@@ -1,0 +1,3 @@
+# Impedir el acceso directo a los archivos privados
+Require all denied
+

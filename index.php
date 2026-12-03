@@ -1,34 +1,41 @@
 <?php
-require_once 'Config/Config.php';
-$ruta = !empty($_GET['url']) ? $_GET['url'] : "home/index";
-$array = explode("/", $ruta);
-$controller = ucfirst($array[0]);
-$metodo = "index";
-$parametro = "";
-if (!empty($array[1])) {
-    if (!empty($array[1] != "")) {
-        $metodo = $array[1];
+require_once __DIR__ . '/Config/Config.php';
+require_once __DIR__ . '/Config/App/Autoload.php';
+require_once __DIR__ . '/Config/Helpers.php';
+
+require_once __DIR__ . "/Libraries/Security/Seguridad.php";
+
+try {
+    Seguridad::iniciar();
+    $ruta = mvcRuta($_GET['url'] ?? 'home/index');
+    if ($ruta === null) {
+        mvcError(404);
+        return;
     }
-}
-if (!empty($array[2])) {
-    if (!empty($array[2] != "")) {
-        for ($i = 2; $i < count($array); $i++) {
-            $parametro .= $array[$i] . ",";
-        }
-        $parametro = trim($parametro, ",");
+    [$nombre, $metodo, $parametro] = $ruta;
+    $archivo = __DIR__ . '/Controllers/' . $nombre . '.php';
+    if (!is_file($archivo) || is_link($archivo)) {
+        mvcError(404);
+        return;
     }
-}
-require_once 'Config/App/Autoload.php';
-require_once 'Config/Helpers.php';
-$dirControllers = "Controllers/" . $controller . ".php";
-if (file_exists($dirControllers)) {
-    require_once $dirControllers;
-    $controller = new $controller();
-    if (method_exists($controller, $metodo)) {
-        $controller->$metodo($parametro);
+    require_once $archivo;
+    if (!class_exists($nombre, false) || !is_subclass_of($nombre, Controller::class)) {
+        mvcError(404);
+        return;
+    }
+    $clase = new ReflectionClass($nombre);
+    if (!$clase->isInstantiable() || !mvcAccionPermitida($clase, $metodo)) {
+        mvcError(404);
+        return;
+    }
+    $accion = $clase->getMethod($metodo);
+    $controller = $clase->newInstance();
+    if ($accion->getNumberOfParameters() === 0) {
+        $accion->invoke($controller);
     } else {
-        header('Location: ' . BASE_URL . 'errors');
+        $accion->invoke($controller, $parametro);
     }
-} else {
-    header('Location: ' . BASE_URL . 'errors');
+} catch (Throwable $e) {
+    error_log('[TallerMecanico][Router] ' . $e->getMessage());
+    mvcError(500);
 }

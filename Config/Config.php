@@ -49,10 +49,13 @@ define('BASE_URL', $protocolo . $host . $rutaBase);
 // CONFIGURACIÓN GENERAL
 // ======================================================
 
-const TITLE = 'Portafolio de Proyectos';
+const TITLE = 'TallerMecanico';
 const MONEDA = 'MXN';
 
 define(
     'UPLOAD_ROOT',
     rtrim(dirname(__DIR__), '/\\')
 );
+
+// Zona horaria del taller
+date_default_timezone_set('America/Tijuana');

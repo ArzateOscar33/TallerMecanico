@@ -1,0 +1,16 @@
+/* F03.02. Cargar después de Bootstrap e identidad.css. */
+body.tm-app { --bs-body-bg: var(--tm-background); --bs-body-color: var(--tm-text); --bs-body-font-family: var(--tm-font); background:var(--tm-background); color:var(--tm-text); font-family:var(--tm-font); min-height:100vh; }
+.tm-app .btn-primary { --bs-btn-bg:var(--tm-accent); --bs-btn-border-color:var(--tm-accent); --bs-btn-color:var(--tm-text); --bs-btn-hover-bg:var(--tm-accent-hover); --bs-btn-hover-border-color:var(--tm-accent-hover); --bs-btn-hover-color:#1E293B; --bs-btn-active-bg:#C2410C; --bs-btn-active-border-color:#C2410C; --bs-btn-active-color:white; --bs-btn-focus-shadow-rgb:15,41,66; }
+.tm-app .btn-secondary { --bs-btn-bg:var(--tm-secondary); --bs-btn-border-color:var(--tm-secondary); }
+.tm-app .card { border:1px solid var(--tm-border); border-radius:var(--tm-radius); box-shadow:var(--tm-shadow); background:var(--tm-surface); }
+.tm-app .form-control:focus,.tm-app .form-select:focus { border-color:var(--tm-primary); box-shadow:0 0 0 .2rem rgba(15,41,66,.15); }
+.tm-app :focus-visible { outline:2px solid var(--tm-primary); outline-offset:2px; }
+.tm-app .table { --bs-table-color:var(--tm-text); --bs-table-bg:var(--tm-surface); vertical-align:middle; }
+.tm-app .table thead th { background:var(--tm-primary); color:white; font-weight:600; }
+.tm-app .tm-muted { color:#475569; }
+.tm-app .tm-status { display:inline-flex; align-items:center; border-radius:999px; padding:.25rem .65rem; font-size:.8rem; font-weight:600; }
+.tm-app .tm-status-pending { background:#FEF3C7; color:#92400E; }
+.tm-app .tm-status-progress { background:#DBEAFE; color:#1E40AF; }
+.tm-app .tm-status-done { background:#DCFCE7; color:#166534; }
+.tm-app .tm-status-cancelled { background:#FEE2E2; color:#991B1B; }
+@media(prefers-reduced-motion:reduce){ .tm-app *, .tm-app *::before,.tm-app *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }

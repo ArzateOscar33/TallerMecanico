@@ -1,0 +1,22 @@
+/* TallerMecanico — F03.01: tokens visuales, sin alterar vistas existentes. */
+:root {
+  --tm-primary: #0F2942;
+  --tm-secondary: #334155;
+  --tm-background: #F8FAFC;
+  --tm-accent: #F97316;
+  --tm-text: #1E293B;
+  --tm-surface: #FFFFFF;
+  --tm-border: #CBD5E1;
+  --tm-accent-text: #1E293B;
+  --tm-accent-hover: #EA580C;
+  --tm-radius: 0.75rem;
+  --tm-shadow: 0 4px 16px rgba(15, 41, 66, .08);
+  --tm-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.tm-brand { display: block; width: 100%; max-width: 290px; height: auto; }
+.tm-brand-icon { display: block; width: 48px; height: 48px; }
+.tm-action { background: var(--tm-accent); color: var(--tm-accent-text); border: 1px solid transparent; border-radius: var(--tm-radius); padding: .65rem 1rem; font: 600 1rem var(--tm-font); }
+.tm-action:hover { background: var(--tm-accent-hover); }
+.tm-action:focus-visible { outline: 3px solid var(--tm-primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .tm-action { transition: none; } }
+

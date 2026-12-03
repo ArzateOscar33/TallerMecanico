@@ -1,0 +1,4 @@
+<?php if (!defined('BASE_URL') || !class_exists('Seguridad',false) || !isset($data['usuario'])) { http_response_code(403); exit; } ?>
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= escaparHtml($titulo ?? 'Inicio') ?> | TallerMecanico</title>
+<?php foreach (['vendor/bootstrap/bootstrap.min.css','vendor/bootstrap-icons/bootstrap-icons.min.css','css/identidad.css','css/global.css','css/admin.css?v=307','css/componentes.css?v=306'] as $css): ?><link rel="stylesheet" href="<?= escaparHtml(mvcLocal('assets/'.$css)) ?>"><?php endforeach; ?>
+<link rel="icon" href="<?= escaparHtml(mvcLocal('assets/img/favicon.svg')) ?>"></head><body class="tm-app tm-admin"><a class="tm-skip" href="#contenido">Ir al contenido</a><div class="tm-frame">
